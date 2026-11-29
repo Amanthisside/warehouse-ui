@@ -1,0 +1,55 @@
+.inventory-panel {
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.inventory-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.inventory-head h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.inventory-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inventory-search {
+  width: 320px;
+  max-width: 100%;
+}
+
+.inventory-row {
+  cursor: pointer;
+}
+
+.location-code {
+  display: inline-block;
+  min-width: 34px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #efe7d8;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .inventory-controls,
+  .inventory-search {
+    width: 100%;
+  }
+}
