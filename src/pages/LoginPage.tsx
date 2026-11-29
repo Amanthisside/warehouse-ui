@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type PointerEvent } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LoadingOutlined } from '@ant-design/icons'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/useAuth'
+import { ConveyorRail } from '../components/ConveyorRail'
 import { LoginField } from '../components/LoginField'
 import { LoginShowcase } from '../components/LoginShowcase'
 import { ThemeToggle } from '../components/ThemeToggle'
@@ -44,6 +45,8 @@ export function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const frame = useRef(0)
 
   if (status === 'authenticated') {
     const destination = (location.state as LocationState | null)?.from ?? '/'
@@ -60,6 +63,17 @@ export function LoginPage() {
     setPassword(value)
     setErrorMessage(null)
     if (fieldErrors.password) setFieldErrors((current) => ({ ...current, password: undefined }))
+  }
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const { clientX, clientY } = event
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => {
+      const root = rootRef.current
+      if (!root) return
+      root.style.setProperty('--mx', `${clientX}px`)
+      root.style.setProperty('--my', `${clientY}px`)
+    })
   }
 
   const handleSubmit = async (event: FormEvent) => {
@@ -79,10 +93,12 @@ export function LoginPage() {
   }
 
   return (
-    <div className="grid h-screen h-dvh grid-cols-1 gap-6 overflow-hidden bg-surface min-[1024px]:grid-cols-[0.94fr_1.06fr] min-[1024px]:p-3">
+    <div ref={rootRef} onPointerMove={handlePointerMove} className="login-root relative grid h-screen h-dvh grid-cols-1 gap-6 overflow-hidden bg-surface min-[1024px]:grid-cols-[1.3fr_0.7fr] min-[1024px]:p-3">
       {isWide && (
-        <aside className="flex min-h-0 justify-center overflow-hidden rounded-md bg-panel px-[clamp(28px,3vw,40px)] py-[clamp(20px,5vh,64px)] shadow-[inset_0_0_0_1px_var(--panel-line)]">
+        <aside className="relative flex min-h-0 justify-center overflow-hidden rounded-md bg-panel px-[clamp(28px,3vw,40px)] py-[clamp(20px,5vh,64px)] shadow-[inset_0_0_0_1px_var(--panel-line)] dark:shadow-[inset_0_0_0_1px_rgba(76,200,226,0.5),0_0_14px_rgba(76,200,226,0.35)]">
+          <ConveyorRail side="left" direction="up" />
           <LoginShowcase />
+          <ConveyorRail side="right" direction="down" />
         </aside>
       )}
 
@@ -91,7 +107,7 @@ export function LoginPage() {
           <ThemeToggle />
         </div>
         <motion.div
-          className="m-auto w-full max-w-[500px] text-center"
+          className="m-auto w-full max-w-[380px] text-center"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: 'easeOut' }}
@@ -160,6 +176,7 @@ export function LoginPage() {
             Forgot your password? Ask your administrator to reset it for you.
           </p>
         </motion.div>
+        <p className="absolute right-0 bottom-4 left-0 text-center text-xs text-muted">&copy; {new Date().getFullYear()} Aman Aswani</p>
       </main>
     </div>
   )

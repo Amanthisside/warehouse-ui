@@ -221,3 +221,37 @@
     animation: none;
   }
 }
+
+@keyframes rail-scroll {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.rail-track {
+  animation: rail-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.rail-track[data-dir='down'] {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-track {
+    animation: none;
+  }
+}
+
+.login-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, -400px) var(--my, -400px),
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 70%
+  );
+}
