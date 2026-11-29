@@ -137,7 +137,7 @@ export function LoginPage() {
             )}
           </AnimatePresence>
 
-          <form className="grid gap-[clamp(14px,2.4vh,20px)] text-left" onSubmit={handleSubmit} noValidate aria-label="Sign in form">
+          <form className="grid grid-cols-1 gap-[clamp(14px,2.4vh,20px)] text-left" onSubmit={handleSubmit} noValidate aria-label="Sign in form">
             <LoginField
               label="Username"
               value={username}

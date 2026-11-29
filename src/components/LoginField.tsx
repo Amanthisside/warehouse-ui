@@ -52,7 +52,7 @@ export function LoginField({
           autoFocus={autoFocus}
           disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
-          className="min-w-0 flex-1 border-0 bg-transparent text-ink outline-0 [font:inherit]"
+          className="w-0 min-w-0 flex-1 border-0 bg-transparent text-ink outline-0 [font:inherit]"
         />
         {!hasValue && <span className="shrink-0 text-ink">{label}</span>}
         {hasValue && isPassword && (
