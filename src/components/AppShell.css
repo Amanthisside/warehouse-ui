@@ -17,6 +17,7 @@
     radial-gradient(ellipse 90% 40% at 100% 100%, rgba(201, 122, 10, 0.12), transparent 70%),
     var(--panel);
   color: #fff;
+  border-right: 1px solid var(--panel-line);
 }
 
 .sidebar-brand {

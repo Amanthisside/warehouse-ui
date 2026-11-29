@@ -10,7 +10,7 @@
   padding: clamp(14px, 2vw, 22px);
   border-radius: var(--radius);
   background:
-    radial-gradient(ellipse 70% 55% at 50% 55%, rgba(255, 255, 255, 0.7), transparent 70%),
+    radial-gradient(ellipse 70% 55% at 50% 55%, color-mix(in srgb, var(--raised) 70%, transparent), transparent 70%),
     var(--surface);
   border: 1px solid var(--line);
 }
@@ -33,7 +33,7 @@
 .map-skeleton,
 .side-skeleton {
   border-radius: var(--radius);
-  background: linear-gradient(90deg, #ece6d9 25%, #f4efe5 50%, #ece6d9 75%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, var(--skeleton-a) 25%, var(--skeleton-b) 50%, var(--skeleton-a) 75%) 0 0 / 200% 100%;
   animation: skeleton-sweep 1.3s ease-in-out infinite;
 }
 

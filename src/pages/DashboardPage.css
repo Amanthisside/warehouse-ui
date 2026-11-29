@@ -14,7 +14,7 @@
 .dashboard-skeleton {
   height: 220px;
   border-radius: var(--radius);
-  background: linear-gradient(90deg, #ece6d9 25%, #f4efe5 50%, #ece6d9 75%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, var(--skeleton-a) 25%, var(--skeleton-b) 50%, var(--skeleton-a) 75%) 0 0 / 200% 100%;
   animation: skeleton-sweep 1.3s ease-in-out infinite;
 }
 

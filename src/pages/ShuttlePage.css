@@ -102,7 +102,7 @@
 }
 
 .shuttle-readout .ring-track {
-  stroke: #e9e2d4;
+  stroke: var(--line);
 }
 
 .shuttle-readout .ring-label span:last-child {

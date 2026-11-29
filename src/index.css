@@ -5,10 +5,18 @@
   --line: #e1dacb;
   --line-strong: #d3cbb9;
   --surface: #fbf9f4;
+  --raised: #fffdf8;
   --canvas: #f5f1e8;
+  --hover: #f1ece1;
+  --chip: #efe7d8;
+  --field-bg: #ffffff;
+  --focus-ring: rgba(11, 85, 104, 0.18);
+
   --accent: #0b5568;
   --accent-deep: #08414f;
   --accent-tint: #e2edef;
+  --on-accent: #ffffff;
+
   --free: #1f7a5c;
   --free-data: #11916a;
   --free-tint: #e3f1e9;
@@ -20,9 +28,32 @@
   --signal: #c97a0a;
   --signal-tint: #f8ebd2;
   --signal-ink: #7a4a05;
+
   --kraft-top: #e3c08f;
   --kraft-front: #c79c62;
   --kraft-side: #a98050;
+  --kraft-wash: #f6eddc;
+  --label-chip: rgba(255, 253, 248, 0.92);
+  --label-chip-ink: #3a2410;
+
+  --floor: #ece5d6;
+  --floor-grid: rgba(10, 37, 48, 0.045);
+  --floor-edge: #cfc4ad;
+  --floor-shadow: rgba(10, 37, 48, 0.22);
+  --transfer-a: #f6e2b8;
+  --transfer-b: #fbf1dc;
+
+  --chart-grid: #e7e0d1;
+  --bar-free-fill: #d5ebdf;
+  --skeleton-a: #ece6d9;
+  --skeleton-b: #f4efe5;
+
+  --on-occupied: #ffffff;
+
+  --brand-top: #1f7a5c;
+  --brand-left: #0b5568;
+  --brand-right: #08414f;
+
   --panel: #0a2530;
   --panel-2: #11323f;
   --panel-3: #1a4252;
@@ -31,6 +62,60 @@
   --font-display: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
   --radius: 10px;
   color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ink: #e9f1f3;
+  --ink-soft: #c3d3d8;
+  --muted: #8ea5ad;
+  --line: #1d3a46;
+  --line-strong: #2a4c5a;
+  --surface: #0e2630;
+  --raised: #12303c;
+  --canvas: #07171e;
+  --hover: #14323f;
+  --chip: #17394a;
+  --field-bg: #0a1f28;
+  --focus-ring: rgba(58, 160, 184, 0.3);
+
+  --accent: #3aa0b8;
+  --accent-deep: #5fc0d6;
+  --accent-tint: #123a46;
+  --on-accent: #04212b;
+
+  --free: #1da478;
+  --free-data: #1da478;
+  --free-tint: #12372d;
+  --free-ink: #7fd6b2;
+  --occupied: #e8683f;
+  --occupied-data: #e8683f;
+  --occupied-tint: #3b1f19;
+  --occupied-ink: #f4a187;
+  --signal: #e8a02e;
+  --signal-tint: #3a2a0e;
+  --signal-ink: #f2c06a;
+
+  --kraft-wash: #2b2619;
+  --on-occupied: #1c0f0b;
+
+  --floor: #16323e;
+  --floor-grid: rgba(255, 255, 255, 0.045);
+  --floor-edge: #0a1c24;
+  --floor-shadow: rgba(0, 0, 0, 0.55);
+  --transfer-a: #4a3410;
+  --transfer-b: #33260c;
+
+  --chart-grid: #1d3a46;
+  --bar-free-fill: #12372d;
+  --skeleton-a: #12303c;
+  --skeleton-b: #1a3d4b;
+
+  --brand-top: #5fd0b5;
+  --brand-left: #3aa0b8;
+  --brand-right: #2a7f93;
+
+  --panel: #0b2430;
+  color-scheme: dark;
 }
 
 * {
@@ -50,6 +135,9 @@ body {
   color: var(--ink);
   font-family: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 :focus-visible {
@@ -99,4 +187,10 @@ body {
 
 .route-fallback {
   min-height: 60vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }

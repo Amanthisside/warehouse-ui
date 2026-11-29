@@ -4,7 +4,7 @@ interface Props {
 }
 
 const TONES = {
-  dark: { top: '#1F7A5C', left: '#0B5568', right: '#08414F' },
+  dark: { top: 'var(--brand-top)', left: 'var(--brand-left)', right: 'var(--brand-right)' },
   light: { top: '#7FC4A8', left: '#4F9DB1', right: '#357E92' },
 }
 

@@ -91,7 +91,7 @@
   border-radius: 8px;
   background:
     linear-gradient(90deg, transparent 0 calc(100% - 6px), var(--kraft-front) calc(100% - 6px)),
-    #f6eddc;
+    var(--kraft-wash);
 }
 
 .pallet-number {

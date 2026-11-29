@@ -13,6 +13,7 @@ import { navigationFor } from '../navigation'
 import { ROLE_LABELS } from '../types'
 import { initials } from '../utils/format'
 import { BrandMark } from './BrandMark'
+import { ThemeToggle } from './ThemeToggle'
 import './AppShell.css'
 
 const ICONS: Record<string, ReactNode> = {
@@ -72,6 +73,7 @@ export function AppShell() {
             <strong>{user.username}</strong>
             <span>{ROLE_LABELS[user.role]}</span>
           </div>
+          <ThemeToggle tone="panel" />
           <button
             type="button"
             className="icon-button"
@@ -95,6 +97,7 @@ export function AppShell() {
           <span className="avatar small" aria-hidden="true">
             {initials(user.username)}
           </span>
+          <ThemeToggle tone="panel" />
           <button
             type="button"
             className="icon-button"

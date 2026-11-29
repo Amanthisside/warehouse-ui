@@ -6,6 +6,7 @@ import { ApiError } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import { LoginField } from '../components/LoginField'
 import { LoginShowcase } from '../components/LoginShowcase'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import './LoginPage.css'
 
@@ -87,6 +88,9 @@ export function LoginPage() {
       )}
 
       <main className="login-main">
+        <div className="login-theme">
+          <ThemeToggle />
+        </div>
         <motion.div
           className="login-panel"
           initial={{ opacity: 0, y: 10 }}

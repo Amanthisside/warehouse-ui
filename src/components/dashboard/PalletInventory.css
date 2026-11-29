@@ -41,7 +41,7 @@
   min-width: 34px;
   padding: 2px 7px;
   border-radius: 5px;
-  background: #efe7d8;
+  background: var(--chip);
   font-weight: 700;
   font-size: 13px;
   text-align: center;

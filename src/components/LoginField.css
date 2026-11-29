@@ -10,9 +10,9 @@
   gap: 16px;
   height: 44px;
   padding: 0 16px;
-  border: 1px solid rgba(10, 37, 48, 0.22);
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #fff;
+  background: var(--field-bg);
   font-size: 16px;
   line-height: 1;
   cursor: text;
@@ -22,12 +22,12 @@
 }
 
 .field:hover {
-  border-color: rgba(10, 37, 48, 0.4);
+  border-color: var(--muted);
 }
 
 .field:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(11, 85, 104, 0.14);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .field.has-error {
@@ -35,7 +35,7 @@
 }
 
 .field.has-error:focus-within {
-  box-shadow: 0 0 0 3px rgba(181, 71, 46, 0.16);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--occupied) 22%, transparent);
 }
 
 .field.is-disabled {
@@ -75,14 +75,14 @@
 
 .field-toggle:hover {
   color: var(--ink);
-  background: rgba(10, 37, 48, 0.06);
+  background: var(--hover);
 }
 
 .field-error {
   margin: 0;
   font-size: 13px;
   line-height: 1.4;
-  color: #8a3320;
+  color: var(--occupied-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

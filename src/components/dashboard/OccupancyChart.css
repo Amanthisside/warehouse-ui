@@ -47,7 +47,7 @@
 }
 
 .swatch.is-free {
-  background: #d5ebdf;
+  background: var(--bar-free-fill);
   box-shadow: inset 0 0 0 1.5px var(--free-data);
 }
 
@@ -63,7 +63,7 @@
 }
 
 .grid-line {
-  stroke: #e7e0d1;
+  stroke: var(--chart-grid);
   stroke-width: 1;
 }
 
@@ -83,7 +83,7 @@
 }
 
 .bar-free {
-  fill: #d5ebdf;
+  fill: var(--bar-free-fill);
   stroke: var(--free-data);
   stroke-width: 1.5;
 }
@@ -99,7 +99,7 @@
 .bar-value {
   font-size: 12px;
   font-weight: 700;
-  fill: #fff;
+  fill: var(--on-occupied);
   text-anchor: middle;
 }
 

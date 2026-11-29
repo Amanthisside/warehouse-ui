@@ -43,7 +43,7 @@
 }
 
 .activity-item:hover {
-  background: #f1ece1;
+  background: var(--hover);
 }
 
 .activity-icon {
