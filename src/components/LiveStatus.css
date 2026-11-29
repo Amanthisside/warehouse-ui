@@ -1,0 +1,19 @@
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.live-status .anticon {
+  color: var(--free);
+}
+
+.live-status.is-error {
+  color: var(--occupied-ink);
+}
+
+.live-status.is-error .anticon {
+  color: var(--occupied);
+}

@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { ConfigProvider } from 'antd'
+import { App as AntApp, ConfigProvider } from 'antd'
 import { MotionConfig } from 'framer-motion'
 import '@fontsource-variable/inter'
 import '@fontsource/dancing-script/latin-600.css'
@@ -14,13 +14,15 @@ import './index.css'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ConfigProvider theme={theme}>
-      <MotionConfig reducedMotion="user">
-        <BrowserRouter>
-          <AuthProvider>
-            <App />
-          </AuthProvider>
-        </BrowserRouter>
-      </MotionConfig>
+      <AntApp>
+        <MotionConfig reducedMotion="user">
+          <BrowserRouter>
+            <AuthProvider>
+              <App />
+            </AuthProvider>
+          </BrowserRouter>
+        </MotionConfig>
+      </AntApp>
     </ConfigProvider>
   </StrictMode>,
 )

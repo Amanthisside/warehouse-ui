@@ -1,17 +1,35 @@
 :root {
   --ink: #0a2530;
+  --ink-soft: #33454d;
   --muted: #55646a;
   --line: #e1dacb;
+  --line-strong: #d3cbb9;
   --surface: #fbf9f4;
   --canvas: #f5f1e8;
   --accent: #0b5568;
   --accent-deep: #08414f;
+  --accent-tint: #e2edef;
   --free: #1f7a5c;
+  --free-data: #11916a;
+  --free-tint: #e3f1e9;
+  --free-ink: #0f5c43;
   --occupied: #b5472e;
+  --occupied-data: #c24e2e;
+  --occupied-tint: #f8e4dc;
+  --occupied-ink: #8a3320;
   --signal: #c97a0a;
+  --signal-tint: #f8ebd2;
+  --signal-ink: #7a4a05;
+  --kraft-top: #e3c08f;
+  --kraft-front: #c79c62;
+  --kraft-side: #a98050;
   --panel: #0a2530;
+  --panel-2: #11323f;
+  --panel-3: #1a4252;
+  --panel-line: rgba(157, 180, 188, 0.18);
   --panel-soft: #9db4bc;
   --font-display: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+  --radius: 10px;
   color-scheme: light;
 }
 
@@ -37,4 +55,48 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.modal-intro {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+@media (max-width: 520px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.route-fallback {
+  min-height: 60vh;
 }
