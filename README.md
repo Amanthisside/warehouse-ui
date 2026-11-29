@@ -3,7 +3,8 @@
 React + TypeScript frontend for the warehouse management system (5x5 grid, load and unload pallets, shuttle status, auditor dashboard, user admin).
 
 - UI repo: https://github.com/Amanthisside/warehouse-ui
-- API repo (setup README inside): https://github.com/Amanthisside/warehouse-api
+- API repo: https://github.com/Amanthisside/warehouse-api
+- API setup instructions (submitted version): https://github.com/Amanthisside/warehouse-api/blob/985ccb8699a935a526e777a0da82177b72241e2c/README.md
 - Hosted UI: https://warehouse-ui-five.vercel.app (free Vercel URL, works on its own)
 - Same UI on a custom domain: https://warehouse.amanaswani.tech. I already owned this domain, so it cost nothing extra and nothing depends on it.
 - Hosted API: https://warehouse-api-wsnj.onrender.com (Swagger at `/api/docs/`)
@@ -40,7 +41,7 @@ The tests create `PW-` pallets and `pw_` users, and unload their pallets afterwa
 
 Reports are written as JSON to `PLAYWRIGHT_JSON_OUTPUT_FILE` (default `test-results/report.json`). The suite expects the API and UI to be running and does not start servers.
 
-**Results:** 20 passed, 0 failed, 0 skipped (Chromium, about 2.5 minutes) against a local API on a fresh SQLite database seeded with `seed_demo`.
+**Results:** 20 Playwright tests, 20 passed, 0 failed, 0 skipped (Chromium, about 2.5 minutes) against a local API on a fresh SQLite database seeded with `seed_demo`. The API repo also has its own 72 Django tests (`python manage.py test`), all passing.
 
 ## Known limitations
 - The hosted API runs on a free tier, so the first request after idle can take about a minute.

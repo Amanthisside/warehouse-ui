@@ -36,7 +36,7 @@ The map polls every 3 seconds, the dashboard every 5, users every 15 and the shu
 - The API serves Swagger and Redoc at `/api/docs/` and `/api/redoc/`, with assets served locally.
 
 ## Tests
-Playwright, Chromium only, one worker. Tests sign in through the UI, set up and clean up data through the API, and use `PW-` pallets and `pw_` users so they are easy to spot.
+Two layers. The API has 72 Django tests (`python manage.py test`, in the API repo). The UI repo has 20 Playwright end-to-end tests, Chromium only, one worker. Tests sign in through the UI, set up and clean up data through the API, and use `PW-` pallets and `pw_` users so they are easy to spot.
 
 ## What the history chart means
 Each bar is the number of occupied storage locations at the end of that day, rebuilt from pallet load and unload times: a pallet counts for a day if it was loaded by then and not yet unloaded. Free is capacity (24) minus occupied. The last bar is today and is live. The demo seed (`seed_demo`) creates 20 pallets with load and unload times spread over the last 7 days, so the chart is reproducible and consistent with the current stock.
@@ -50,4 +50,4 @@ Each bar is the number of occupied storage locations at the end of that day, reb
 ## Trade-offs and deferred work
 - Polling over websockets, and hosted free tiers that sleep.
 - No pagination on the map or users (small fixed sizes); the inventory is paginated.
-- Deferred: audit log for user changes, rate limiting beyond login, mobile layout polish for the 3D view, a separate API test suite.
+- Deferred: audit log for user changes, rate limiting beyond login, mobile layout polish for the 3D view, broader Playwright coverage (shuttle, theme, password reset, role changes).
