@@ -27,7 +27,7 @@ export const theme: ThemeConfig = {
     colorBgContainer: palette.surface,
     borderRadius: 6,
     fontFamily:
-      "'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif",
     fontSize: 14,
     controlHeight: 40,
     motionDurationMid: '0.18s',
