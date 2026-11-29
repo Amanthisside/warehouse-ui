@@ -9,6 +9,4 @@ I used Claude Code as a coding assistant. I made the product and design decision
 
 **How I checked it:** I ran the app locally and on the hosted stack, tried each role by hand, checked the Swagger docs against the endpoints, and ran the API and Playwright tests. Seeded history was compared with the dashboard numbers.
 
-**Remaining uncertainty:** the Playwright suite was largely generated and may need selector fixes as the UI changes; hosted free tiers may be slow after idle.
-
 Third-party assets: GSAP, Ant Design, Tailwind CSS, framer-motion, Inter and Dancing Script (via Fontsource).
