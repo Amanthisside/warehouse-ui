@@ -11,13 +11,26 @@ const PITCH = 0.28
 const MAX_STAGGER = POINTS * 0.1
 const FIGURE_WIDTH_RATIO = 0.43
 
-const TEAL_TONES: Array<[number, number, number]> = [
-  [79, 179, 200],
-  [95, 208, 181],
-  [47, 127, 149],
-  [143, 227, 208],
+type Tone = [number, number, number]
+
+const HARBOR_TONES: Array<{ tone: Tone; weight: number }> = [
+  { tone: [64, 168, 196], weight: 18 },
+  { tone: [30, 110, 140], weight: 10 },
+  { tone: [60, 200, 150], weight: 14 },
+  { tone: [232, 84, 48], weight: 26 },
+  { tone: [240, 150, 24], weight: 18 },
+  { tone: [214, 172, 112], weight: 14 },
 ]
-const AMBER_TONE: [number, number, number] = [224, 160, 46]
+const TOTAL_WEIGHT = HARBOR_TONES.reduce((sum, entry) => sum + entry.weight, 0)
+
+function pickTone(roll: number): Tone {
+  let remaining = roll * TOTAL_WEIGHT
+  for (const entry of HARBOR_TONES) {
+    remaining -= entry.weight
+    if (remaining <= 0) return entry.tone
+  }
+  return HARBOR_TONES[0].tone
+}
 
 interface Strand {
   radius: number
@@ -94,8 +107,8 @@ function buildStrands(): Strand[] {
   const turnOptions = [1, 2, 3, -1, -2, -3]
 
   return Array.from({ length: STRANDS }, (_, index) => {
-    const tone = random() < 0.1 ? AMBER_TONE : TEAL_TONES[Math.floor(random() * TEAL_TONES.length)]
-    const alpha = 0.28 + random() * 0.3
+    const tone = pickTone(random())
+    const alpha = 0.22 + random() * 0.26
     return {
       radius: TUBE_RADIUS * (0.25 + 0.75 * Math.pow(random(), 0.7)),
       phase: random() * Math.PI * 2,
