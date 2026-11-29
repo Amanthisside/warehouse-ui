@@ -1,0 +1,98 @@
+.users-panel {
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.users-count {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-cell > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.user-avatar.is-admin {
+  background: var(--panel);
+  color: var(--kraft-top);
+}
+
+.user-avatar.is-auditor {
+  background: var(--signal-tint);
+  color: var(--signal-ink);
+}
+
+.user-avatar.is-technician {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.you-mark {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #efe7d8;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.role-static {
+  font-weight: 500;
+}
+
+.access {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.access.is-active {
+  color: var(--free-ink);
+}
+
+.access.is-removed {
+  color: var(--occupied-ink);
+}
+
+.user-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.ant-table-row.is-inactive td {
+  color: var(--muted);
+}
+
+.role-option {
+  display: grid;
+  line-height: 1.3;
+}
+
+.role-option small {
+  color: var(--muted);
+  font-size: 12px;
+}
