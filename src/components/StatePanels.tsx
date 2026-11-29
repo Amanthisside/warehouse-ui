@@ -1,7 +1,5 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { Button } from 'antd'
-import { LockOutlined, ReloadOutlined, WarningOutlined } from '@ant-design/icons'
+import { ReloadOutlined, WarningOutlined } from '@ant-design/icons'
 import './StatePanels.css'
 
 interface ErrorStateProps {
@@ -21,21 +19,6 @@ export function ErrorState({ title = 'This could not be loaded', error, onRetry 
       <Button icon={<ReloadOutlined />} onClick={onRetry}>
         Try again
       </Button>
-    </section>
-  )
-}
-
-export function AccessDenied({ children }: { children: ReactNode }) {
-  return (
-    <section className="state-panel">
-      <span className="state-icon">
-        <LockOutlined />
-      </span>
-      <h2>This page is not part of your role</h2>
-      <p>{children}</p>
-      <Link to="/">
-        <Button type="primary">Go to the floor map</Button>
-      </Link>
     </section>
   )
 }

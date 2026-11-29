@@ -1,15 +1,23 @@
-import { Outlet } from 'react-router-dom'
-import { AccessDenied } from '../components/StatePanels'
-import { ROLE_LABELS, type Role } from '../types'
+import { useEffect } from 'react'
+import { Navigate, Outlet } from 'react-router-dom'
+import { App } from 'antd'
+import type { Role } from '../types'
 import { useAuth } from './useAuth'
 
 export function RequireRole({ roles }: { roles: Role[] }) {
   const { user } = useAuth()
+  const { message } = App.useApp()
+  const allowed = Boolean(user && roles.includes(user.role))
 
-  if (!user || !roles.includes(user.role)) {
-    const allowed = roles.map((role) => ROLE_LABELS[role].toLowerCase() + 's').join(' and ')
-    return <AccessDenied>This page is available to {allowed}.</AccessDenied>
-  }
+  useEffect(() => {
+    if (allowed) return
+    message.info({
+      key: 'role-redirect',
+      content: 'That page is not part of your role, so you were taken to the floor map.',
+    })
+  }, [allowed, message])
+
+  if (!allowed) return <Navigate to="/" replace />
 
   return <Outlet />
 }
