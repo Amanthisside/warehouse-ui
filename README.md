@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# Warehouse UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript frontend for the warehouse management system (5x5 grid, load and unload pallets, shuttle status, auditor dashboard, user admin).
 
-Currently, two official plugins are available:
+- UI repo: https://github.com/Amanthisside/warehouse-ui
+- API repo (setup README inside): https://github.com/Amanthisside/warehouse-api
+- Hosted UI: https://warehouse.amanaswani.tech  (API: https://warehouse-api-wsnj.onrender.com, Swagger at `/api/docs/`)
+- Documents: [DESIGN.md](DESIGN.md), [AI_USAGE.md](AI_USAGE.md)
+- Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician`. Hosted passwords are in the submission form.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Runtimes: Node.js 24 (developed on 24.18), Python 3.12 for the API.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run locally
+```bash
+npm install
+cp .env.example .env     # set VITE_API_BASE_URL, default http://127.0.0.1:8000
+npm start                # http://127.0.0.1:5173
 ```
+Start the API first (see its README) and run its `seed_demo` command to create the three demo accounts.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Tests
+Playwright, Chromium only.
+```bash
+npx playwright install chromium
+npm test
 ```
+Environment variables:
+
+| Variable | Meaning |
+| --- | --- |
+| `UI_BASE_URL` (or `BASE_URL`) | UI address, default `http://127.0.0.1:5173` |
+| `API_BASE_URL` | API address, default `http://127.0.0.1:8000` |
+| `EVAL_ADMIN_USERNAME` / `EVAL_ADMIN_PASSWORD` | admin account |
+| `EVAL_AUDITOR_USERNAME` / `EVAL_AUDITOR_PASSWORD` | auditor account |
+| `EVAL_TECHNICIAN_USERNAME` / `EVAL_TECHNICIAN_PASSWORD` | technician account |
+
+The tests create `PW-` pallets and `pw_` users, and unload their pallets afterwards. Removed users stay in the list as deactivated.
+
+Reports are written as JSON to `PLAYWRIGHT_JSON_OUTPUT_FILE` (default `test-results/report.json`). The suite expects the API and UI to be running and does not start servers.
+
+**Results:** 20 passed, 0 failed, 0 skipped (Chromium, about 2.5 minutes) against a local API on a fresh SQLite database seeded with `seed_demo`.
+
+## Known limitations
+- The hosted API runs on a free tier, so the first request after idle can take about a minute.
+- Live updates use polling (3 to 15 seconds), not websockets.
+- Removed users are deactivated, not deleted, so test users remain in the list.
+- Chromium only.
