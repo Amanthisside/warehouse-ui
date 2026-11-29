@@ -1,0 +1,306 @@
+.floor-wrap {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.floor-stage {
+  --cell: clamp(40px, calc(100cqi / 8.6), 92px);
+  --gap: calc(var(--cell) * 0.09);
+  --axis: calc(var(--cell) * 0.42);
+  --rx: 56deg;
+  --rz: -42deg;
+  --shift: calc(var(--cell) * -0.7);
+  --crate: calc(var(--cell) * 0.58);
+  --crate-height: calc(var(--cell) * 0.4);
+  display: grid;
+  place-items: center;
+  height: calc(var(--cell) * 5.5);
+  perspective: 1800px;
+  perspective-origin: 50% 30%;
+}
+
+.floor-stage.view-top {
+  --cell: clamp(44px, calc(100cqi / 6.6), 88px);
+  --rx: 0deg;
+  --rz: 0deg;
+  --shift: 0px;
+  height: calc(var(--cell) * 6.6);
+}
+
+.floor {
+  display: grid;
+  grid-template-columns: var(--axis) repeat(5, var(--cell));
+  grid-template-rows: var(--axis) repeat(5, var(--cell));
+  gap: var(--gap);
+  padding: calc(var(--cell) * 0.22);
+  border-radius: 14px;
+  background:
+    linear-gradient(rgba(10, 37, 48, 0.045) 1px, transparent 1px) 0 0 / calc(var(--cell) / 2) calc(var(--cell) / 2),
+    linear-gradient(90deg, rgba(10, 37, 48, 0.045) 1px, transparent 1px) 0 0 / calc(var(--cell) / 2) calc(var(--cell) / 2),
+    #ece5d6;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 calc(var(--cell) * 0.14) 0 #cfc4ad,
+    0 calc(var(--cell) * 0.5) calc(var(--cell) * 0.7) rgba(10, 37, 48, 0.22);
+  transform-style: preserve-3d;
+  transform: translateY(var(--shift)) rotateX(var(--rx)) rotateZ(var(--rz));
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.view-top .floor {
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 12px 28px rgba(10, 37, 48, 0.12);
+}
+
+.axis {
+  position: relative;
+  transform-style: preserve-3d;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.billboard {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  transform-origin: 0 0;
+  transform: translateZ(var(--lift, 2px)) rotateZ(calc(-1 * var(--rz))) rotateX(calc(-1 * var(--rx)))
+    translate(-50%, -50%);
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.cell {
+  position: relative;
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: translateZ(1px);
+  transition: transform 0.22s ease;
+}
+
+.cell:hover .cell-tile {
+  border-color: var(--accent);
+}
+
+.cell.is-free:hover .cell-tile {
+  background: #d4eadf;
+}
+
+.cell.is-occupied:hover .cell-tile {
+  background: #f3d6ca;
+}
+
+.cell:focus-visible {
+  outline: none;
+}
+
+.cell-tile {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.cell.is-free .cell-tile {
+  background: var(--free-tint);
+  border-color: rgba(31, 122, 92, 0.42);
+}
+
+.cell.is-occupied .cell-tile {
+  background: var(--occupied-tint);
+  border-color: rgba(181, 71, 46, 0.5);
+}
+
+.cell.is-transfer .cell-tile {
+  background: repeating-linear-gradient(-45deg, #f6e2b8 0 7px, #fbf1dc 7px 14px);
+  border-color: var(--signal);
+}
+
+.cell:focus-visible .cell-tile,
+.cell.is-selected .cell-tile {
+  border: 2.5px solid var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 85, 104, 0.2);
+}
+
+.cell.is-selected {
+  transform: translateZ(9px);
+}
+
+.cell.is-changed .cell-tile {
+  animation: cell-changed 1.6s ease-out;
+}
+
+@keyframes cell-changed {
+  0%,
+  30% {
+    box-shadow: 0 0 0 4px var(--signal);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 122, 10, 0);
+  }
+}
+
+.cell-label {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  --lift: 3px;
+}
+
+.cell.is-occupied .cell-label {
+  --lift: calc(var(--crate-height) + 4px);
+}
+
+.cell-label b {
+  font-size: clamp(12px, calc(var(--cell) * 0.21), 16px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.cell-label small {
+  font-size: clamp(9.5px, calc(var(--cell) * 0.15), 11px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.cell.is-free .cell-label small {
+  color: var(--free-ink);
+}
+
+.cell.is-occupied .cell-label b,
+.cell.is-occupied .cell-label small {
+  color: #3a2410;
+}
+
+.cell.is-occupied .cell-label .billboard {
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.view-iso .cell-label small {
+  display: none;
+}
+
+.view-iso .cell.is-occupied .cell-label .billboard {
+  background: rgba(255, 253, 248, 0.9);
+  box-shadow: 0 1px 2px rgba(58, 36, 16, 0.25);
+}
+
+.view-top .cell-label small {
+  font-size: clamp(7.5px, calc(var(--cell) * 0.125), 10px);
+  letter-spacing: 0.02em;
+}
+
+.view-top .cell.is-occupied .cell-label .billboard {
+  padding: 0;
+}
+
+.view-top .cell.is-occupied .cell-label small {
+  color: #3a2410;
+}
+
+.cell.is-transfer .cell-label small {
+  color: var(--signal-ink);
+}
+
+.crate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--crate);
+  height: var(--crate);
+  margin: calc(var(--crate) / -2) 0 0 calc(var(--crate) / -2);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.crate-face {
+  position: absolute;
+  display: block;
+}
+
+.crate-top {
+  inset: 0;
+  transform: translateZ(var(--crate-height));
+  background:
+    linear-gradient(90deg, transparent 44%, rgba(122, 74, 5, 0.32) 44% 56%, transparent 56%),
+    var(--kraft-top);
+  border: 1px solid rgba(90, 58, 24, 0.35);
+}
+
+.crate-front,
+.crate-back {
+  left: 0;
+  width: var(--crate);
+  height: var(--crate-height);
+  background: var(--kraft-front);
+  border: 1px solid rgba(90, 58, 24, 0.35);
+}
+
+.crate-front {
+  top: calc(var(--crate) - var(--crate-height));
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg);
+}
+
+.crate-back {
+  top: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+
+.crate-left,
+.crate-right {
+  top: 0;
+  width: var(--crate-height);
+  height: var(--crate);
+  background: var(--kraft-side);
+  border: 1px solid rgba(90, 58, 24, 0.35);
+}
+
+.crate-left {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+
+.crate-right {
+  left: calc(var(--crate) - var(--crate-height));
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+
+.view-top .crate-top {
+  box-shadow: 0 2px 0 rgba(90, 58, 24, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floor,
+  .billboard,
+  .cell,
+  .cell-tile {
+    transition: none;
+  }
+
+  .cell.is-changed .cell-tile {
+    animation: none;
+    box-shadow: 0 0 0 3px var(--signal);
+  }
+}

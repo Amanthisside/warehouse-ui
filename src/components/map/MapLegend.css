@@ -1,0 +1,40 @@
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid;
+}
+
+.legend-swatch.is-free {
+  background: var(--free-tint);
+  border-color: rgba(31, 122, 92, 0.6);
+}
+
+.legend-swatch.is-occupied {
+  background:
+    linear-gradient(var(--kraft-top), var(--kraft-top)) center / 8px 8px no-repeat,
+    var(--occupied-tint);
+  border-color: rgba(181, 71, 46, 0.65);
+}
+
+.legend-swatch.is-transfer {
+  background: repeating-linear-gradient(-45deg, #f1d39a 0 3px, #fbf1dc 3px 6px);
+  border-color: var(--signal);
+}

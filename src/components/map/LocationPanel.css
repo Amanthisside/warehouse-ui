@@ -1,0 +1,141 @@
+.location-panel {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.location-body {
+  display: grid;
+  gap: 16px;
+}
+
+.location-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.location-empty h2,
+.location-head h2 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.location-empty h2 {
+  font-size: 18px;
+}
+
+.location-empty p,
+.location-text {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.location-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.location-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.location-head h2 {
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.location-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.location-chip.is-free {
+  background: var(--free-tint);
+  color: var(--free-ink);
+}
+
+.location-chip.is-occupied {
+  background: var(--occupied-tint);
+  color: var(--occupied-ink);
+}
+
+.location-chip.is-transfer {
+  background: var(--signal-tint);
+  color: var(--signal-ink);
+}
+
+.pallet-hero {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 0 calc(100% - 6px), var(--kraft-front) calc(100% - 6px)),
+    #f6eddc;
+}
+
+.pallet-number {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pallet-product {
+  color: var(--ink-soft);
+}
+
+.pallet-facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.pallet-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pallet-facts div:last-child {
+  border-bottom: 0;
+}
+
+.pallet-facts dt {
+  color: var(--muted);
+}
+
+.pallet-facts dd {
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  font-weight: 600;
+  text-align: right;
+}
+
+.fact-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
