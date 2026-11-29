@@ -4,7 +4,9 @@ React + TypeScript frontend for the warehouse management system (5x5 grid, load 
 
 - UI repo: https://github.com/Amanthisside/warehouse-ui
 - API repo (setup README inside): https://github.com/Amanthisside/warehouse-api
-- Hosted UI: https://warehouse.amanaswani.tech  (API: https://warehouse-api-wsnj.onrender.com, Swagger at `/api/docs/`)
+- Hosted UI: https://warehouse-ui-five.vercel.app (free Vercel URL, works on its own)
+- Same UI on a custom domain: https://warehouse.amanaswani.tech. I already owned this domain, so it cost nothing extra and nothing depends on it.
+- Hosted API: https://warehouse-api-wsnj.onrender.com (Swagger at `/api/docs/`)
 - Documents: [DESIGN.md](DESIGN.md), [AI_USAGE.md](AI_USAGE.md)
 - Demo usernames: `demo_admin`, `demo_auditor`, `demo_technician`. Hosted passwords are in the submission form.
 
