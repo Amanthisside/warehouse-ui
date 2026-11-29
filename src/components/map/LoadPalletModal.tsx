@@ -71,7 +71,7 @@ export function LoadPalletModal({ open, destination, freeLocations, onClose, onL
       destroyOnHidden
       mask={{ closable: !submitting }}
     >
-      <p className="modal-intro">
+      <p className="mb-[18px] leading-normal text-muted">
         The pallet is built at A1 and the shuttle moves it to the destination you choose.
       </p>
 
@@ -86,7 +86,7 @@ export function LoadPalletModal({ open, destination, freeLocations, onClose, onL
       {problem && <Alert type="error" showIcon title={problem} role="alert" style={{ marginBottom: 16 }} />}
 
       <Form form={form} layout="vertical" requiredMark={false} disabled={submitting} onFinish={handleSubmit}>
-        <div className="form-row">
+        <div className="grid grid-cols-1 gap-x-4 min-[521px]:grid-cols-2">
           <Form.Item
             label="Pallet number"
             name="pallet_number"
@@ -124,7 +124,7 @@ export function LoadPalletModal({ open, destination, freeLocations, onClose, onL
           <Input placeholder="Steel bolts M8" autoComplete="off" />
         </Form.Item>
 
-        <div className="form-row">
+        <div className="grid grid-cols-1 gap-x-4 min-[521px]:grid-cols-2">
           <Form.Item
             label="Quantity"
             name="quantity"

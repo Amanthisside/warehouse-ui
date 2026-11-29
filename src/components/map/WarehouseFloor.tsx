@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { MapCell } from '../../types'
-import './WarehouseFloor.css'
+import './floor3d.css'
 
 export type FloorView = 'iso' | 'top'
 

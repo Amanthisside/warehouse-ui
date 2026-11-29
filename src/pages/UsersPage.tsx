@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import clsx from 'clsx'
 import { App, Button, Select, Table, Tooltip } from 'antd'
 import {
   CheckCircleFilled,
@@ -18,9 +19,14 @@ import { useNow } from '../hooks/useNow'
 import { usePolling } from '../hooks/usePolling'
 import { ROLE_LABELS, type ManagedUser, type Role } from '../types'
 import { formatDateTime, formatRelative, initials } from '../utils/format'
-import './UsersPage.css'
 
 const POLL_INTERVAL_MS = 15000
+
+const AVATAR_STYLE: Record<Role, string> = {
+  admin: 'bg-panel text-kraft-top',
+  auditor: 'bg-signal-tint text-signal-ink',
+  technician: 'bg-accent-tint text-accent',
+}
 
 export function UsersPage() {
   const { user: me } = useAuth()
@@ -78,7 +84,7 @@ export function UsersPage() {
       <PageHeader
         title="Users"
         description="Create accounts, assign roles and manage who can sign in."
-        meta={data && <span className="users-count">{activeCount} active of {data.length}</span>}
+        meta={data && <span className="text-[13px] text-muted">{activeCount} active of {data.length}</span>}
         actions={
           <Button type="primary" icon={<UserAddOutlined />} onClick={() => setCreating(true)}>
             Add user
@@ -86,26 +92,32 @@ export function UsersPage() {
         }
       />
 
-      <section className="users-panel">
+      <section className="rounded-[10px] border border-line bg-surface p-2">
         <Table<ManagedUser>
           rowKey="id"
           loading={!data}
           dataSource={data ?? []}
           pagination={false}
           scroll={{ x: 820 }}
-          rowClassName={(user) => (user.is_active ? '' : 'is-inactive')}
+          rowClassName={(user) => (user.is_active ? '' : '[&_td]:text-muted')}
           columns={[
             {
               title: 'User',
               dataIndex: 'username',
               render: (_value, user) => (
-                <span className="user-cell">
-                  <span className={`user-avatar is-${user.role}`} aria-hidden="true">
+                <span className="flex items-center gap-3">
+                  <span
+                    className={clsx(
+                      'grid size-[34px] place-items-center rounded-[9px] text-xs font-bold tracking-[0.04em]',
+                      AVATAR_STYLE[user.role],
+                    )}
+                    aria-hidden="true"
+                  >
                     {initials(user.username)}
                   </span>
-                  <span>
+                  <span className="flex items-center gap-2">
                     <strong>{user.username}</strong>
-                    {user.id === me?.id && <span className="you-mark">You</span>}
+                    {user.id === me?.id && <span className="rounded-[5px] bg-chip px-[7px] py-px text-[11px] font-bold text-ink-soft">You</span>}
                   </span>
                 </span>
               ),
@@ -117,7 +129,7 @@ export function UsersPage() {
               render: (role: Role, user) =>
                 user.id === me?.id ? (
                   <Tooltip title="You cannot change your own role">
-                    <span className="role-static">{ROLE_LABELS[role]}</span>
+                    <span className="font-medium">{ROLE_LABELS[role]}</span>
                   </Tooltip>
                 ) : (
                   <Select<Role>
@@ -135,11 +147,11 @@ export function UsersPage() {
               dataIndex: 'is_active',
               render: (active: boolean) =>
                 active ? (
-                  <span className="access is-active">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap text-free-ink">
                     <CheckCircleFilled /> Can sign in
                   </span>
                 ) : (
-                  <span className="access is-removed">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap text-occupied-ink">
                     <StopOutlined /> Access removed
                   </span>
                 ),
@@ -157,7 +169,7 @@ export function UsersPage() {
               render: (_value, user) => {
                 const isMe = user.id === me?.id
                 return (
-                  <span className="user-actions">
+                  <span className="inline-flex gap-2">
                     <Button
                       size="small"
                       icon={<KeyOutlined />}

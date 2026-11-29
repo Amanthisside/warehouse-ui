@@ -1,3 +1,63 @@
+@layer theme, base, antd, components, utilities;
+
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-display: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-canvas: var(--canvas);
+  --color-hover: var(--hover);
+  --color-chip: var(--chip);
+  --color-field: var(--field-bg);
+
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-tint: var(--accent-tint);
+  --color-on-accent: var(--on-accent);
+
+  --color-free: var(--free);
+  --color-free-data: var(--free-data);
+  --color-free-tint: var(--free-tint);
+  --color-free-ink: var(--free-ink);
+  --color-occupied: var(--occupied);
+  --color-occupied-data: var(--occupied-data);
+  --color-occupied-tint: var(--occupied-tint);
+  --color-occupied-ink: var(--occupied-ink);
+  --color-on-occupied: var(--on-occupied);
+  --color-signal: var(--signal);
+  --color-signal-tint: var(--signal-tint);
+  --color-signal-ink: var(--signal-ink);
+
+  --color-kraft-top: var(--kraft-top);
+  --color-kraft-front: var(--kraft-front);
+  --color-kraft-side: var(--kraft-side);
+  --color-kraft-wash: var(--kraft-wash);
+  --color-label-chip: var(--label-chip);
+  --color-label-chip-ink: var(--label-chip-ink);
+
+  --color-chart-grid: var(--chart-grid);
+  --color-bar-free: var(--bar-free-fill);
+
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-panel-3: var(--panel-3);
+  --color-panel-line: var(--panel-line);
+  --color-panel-soft: var(--panel-soft);
+
+  --animate-skeleton: skeleton-sweep 1.3s ease-in-out infinite;
+}
+
 :root {
   --ink: #0a2530;
   --ink-soft: #33454d;
@@ -59,8 +119,6 @@
   --panel-3: #1a4252;
   --panel-line: rgba(157, 180, 188, 0.18);
   --panel-soft: #9db4bc;
-  --font-display: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
-  --radius: 10px;
   color-scheme: light;
 }
 
@@ -76,22 +134,22 @@
   --hover: #14323f;
   --chip: #17394a;
   --field-bg: #0a1f28;
-  --focus-ring: rgba(58, 160, 184, 0.3);
+  --focus-ring: rgba(76, 200, 226, 0.34);
 
-  --accent: #3aa0b8;
-  --accent-deep: #5fc0d6;
+  --accent: #4cc8e2;
+  --accent-deep: #7fdcf0;
   --accent-tint: #123a46;
-  --on-accent: #04212b;
+  --on-accent: #03212b;
 
   --free: #1da478;
   --free-data: #1da478;
   --free-tint: #12372d;
   --free-ink: #7fd6b2;
-  --occupied: #e8683f;
+  --occupied: #ff7a4f;
   --occupied-data: #e8683f;
   --occupied-tint: #3b1f19;
   --occupied-ink: #f4a187;
-  --signal: #e8a02e;
+  --signal: #f0aa30;
   --signal-tint: #3a2a0e;
   --signal-ink: #f2c06a;
 
@@ -118,64 +176,34 @@
   color-scheme: dark;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
 
-html,
-body,
-#root {
-  min-height: 100%;
-}
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
-}
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.modal-intro {
-  margin: 0 0 18px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 16px;
-}
-
-@media (max-width: 520px) {
-  .form-row {
-    grid-template-columns: 1fr;
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      transition: none;
+    }
   }
 }
 
@@ -185,12 +213,11 @@ body {
   }
 }
 
-.route-fallback {
-  min-height: 60vh;
-}
+@utility skeleton {
+  background: linear-gradient(90deg, var(--skeleton-a) 25%, var(--skeleton-b) 50%, var(--skeleton-a) 75%) 0 0 / 200% 100%;
+  animation: var(--animate-skeleton);
 
-@media (prefers-reduced-motion: reduce) {
-  body {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }

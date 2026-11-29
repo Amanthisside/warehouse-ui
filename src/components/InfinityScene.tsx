@@ -273,8 +273,12 @@ export function InfinityScene({ progress }: { progress: MotionValue<number> }) {
   }, [progress])
 
   return (
-    <div className="infinity-scene" ref={containerRef} aria-hidden="true">
-      <canvas ref={canvasRef} />
+    <div
+      className="aspect-[2/1] w-full [-webkit-box-reflect:below_-8%_linear-gradient(to_bottom,transparent_52%,rgba(255,255,255,0.2))]"
+      ref={containerRef}
+      aria-hidden="true"
+    >
+      <canvas ref={canvasRef} className="block size-full drop-shadow-[0_0_14px_rgba(79,179,200,0.35)]" />
     </div>
   )
 }

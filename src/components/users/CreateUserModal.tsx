@@ -74,7 +74,7 @@ export function CreateUserModal({ open, onClose, onCreated }: Props) {
       }}
       destroyOnHidden
     >
-      <p className="modal-intro">Share the password with the person directly. They can sign in straight away.</p>
+      <p className="mb-[18px] leading-normal text-muted">Share the password with the person directly. They can sign in straight away.</p>
       {problem && <Alert type="error" showIcon title={problem} style={{ marginBottom: 16 }} />}
       <Form form={form} layout="vertical" requiredMark={false} disabled={submitting} initialValues={{ role: 'technician' }}>
         <Form.Item
@@ -92,16 +92,16 @@ export function CreateUserModal({ open, onClose, onCreated }: Props) {
             options={(Object.keys(ROLE_LABELS) as Role[]).map((role) => ({
               value: role,
               label: (
-                <span className="role-option">
+                <span className="grid leading-[1.3]">
                   <strong>{ROLE_LABELS[role]}</strong>
-                  <small>{ROLE_HINTS[role]}</small>
+                  <small className="text-xs text-muted">{ROLE_HINTS[role]}</small>
                 </span>
               ),
             }))}
             labelRender={({ value }) => ROLE_LABELS[value as Role]}
           />
         </Form.Item>
-        <div className="form-row">
+        <div className="grid grid-cols-1 gap-x-4 min-[521px]:grid-cols-2">
           <Form.Item label="Password" name="password" rules={PASSWORD_RULES} hasFeedback>
             <Input.Password autoComplete="new-password" />
           </Form.Item>

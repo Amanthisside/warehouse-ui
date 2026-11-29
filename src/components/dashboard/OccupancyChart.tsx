@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import clsx from 'clsx'
 import gsap from 'gsap'
 import { Segmented, Table } from 'antd'
 import type { HistoryPoint } from '../../types'
 import { formatDayMonth, formatWeekday } from '../../utils/format'
-import './OccupancyChart.css'
 
 const WIDTH = 640
 const HEIGHT = 260
@@ -31,7 +31,7 @@ export function OccupancyChart({ history, capacity }: Props) {
   useEffect(() => {
     if (mode !== 'chart' || !barsRef.current) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const tween = gsap.from(barsRef.current.querySelectorAll('.bar-group'), {
+    const tween = gsap.from(barsRef.current.querySelectorAll('.js-bar-group'), {
       scaleY: 0,
       transformOrigin: '50% 100%',
       duration: 0.8,
@@ -54,16 +54,19 @@ export function OccupancyChart({ history, capacity }: Props) {
   const hoveredPoint = hovered === null ? null : history[hovered]
 
   return (
-    <section className="chart-panel" aria-labelledby="occupancy-title">
-      <header className="chart-head">
+    <section
+      className="rounded-[10px] border border-line bg-surface p-[clamp(16px,2.4vw,24px)]"
+      aria-labelledby="occupancy-title"
+    >
+      <header className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 id="occupancy-title">Occupancy, last 7 days</h2>
-          <ul className="chart-legend">
-            <li>
-              <span className="swatch is-occupied" aria-hidden="true" /> Occupied
+          <h2 id="occupancy-title" className="mb-2 text-[17px] tracking-[-0.01em]">Occupancy, last 7 days</h2>
+          <ul className="flex list-none gap-4 text-[13px] text-ink-soft">
+            <li className="flex items-center gap-1.5">
+              <span className="inline-block size-2.5 rounded-[3px] bg-occupied-data" aria-hidden="true" /> Occupied
             </li>
-            <li>
-              <span className="swatch is-free" aria-hidden="true" /> Free
+            <li className="flex items-center gap-1.5">
+              <span className="inline-block size-2.5 rounded-[3px] bg-bar-free shadow-[inset_0_0_0_1.5px_var(--free-data)]" aria-hidden="true" /> Free
             </li>
           </ul>
         </div>
@@ -80,10 +83,10 @@ export function OccupancyChart({ history, capacity }: Props) {
       </header>
 
       {mode === 'chart' ? (
-        <div className="chart-frame">
+        <div className="relative">
           <svg
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-            className="occupancy-svg"
+            className="block h-auto w-full overflow-visible"
             role="img"
             aria-label={`Occupied storage locations per day: ${history
               .map((point) => `${formatWeekday(point.date)} ${point.occupied}`)
@@ -92,8 +95,8 @@ export function OccupancyChart({ history, capacity }: Props) {
             <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
               {ticks.map((tick) => (
                 <g key={tick} transform={`translate(0,${innerHeight - scale(tick)})`}>
-                  <line x2={innerWidth} className={tick === 0 ? 'axis-base' : 'grid-line'} />
-                  <text x={-8} dy="0.32em" className="tick-label">
+                  <line x2={innerWidth} className={tick === 0 ? 'stroke-line-strong stroke-1' : 'stroke-chart-grid stroke-1'} />
+                  <text x={-8} dy="0.32em" className="fill-muted text-[11px] [text-anchor:end]">
                     {tick}
                   </text>
                 </g>
@@ -111,25 +114,25 @@ export function OccupancyChart({ history, capacity }: Props) {
                   const dimmed = hovered !== null && hovered !== index
 
                   return (
-                    <g key={point.date} className={`bar-group ${dimmed ? 'is-dimmed' : ''}`}>
+                    <g key={point.date} className={clsx('js-bar-group transition-opacity duration-[180ms] motion-reduce:transition-none', dimmed && 'opacity-40')}>
                       {point.free > 0 && (
-                        <path className="bar-free" d={roundedTopBar(x, freeTop, barWidth, freeHeight)} />
+                        <path className="fill-bar-free stroke-free-data stroke-[1.5]" d={roundedTopBar(x, freeTop, barWidth, freeHeight)} />
                       )}
                       {point.occupied > 0 &&
                         (point.free > 0 ? (
-                          <rect className="bar-occupied" x={x} y={occupiedTop} width={barWidth} height={occupiedHeight} />
+                          <rect className="fill-occupied-data" x={x} y={occupiedTop} width={barWidth} height={occupiedHeight} />
                         ) : (
-                          <path className="bar-occupied" d={roundedTopBar(x, occupiedTop, barWidth, occupiedHeight)} />
+                          <path className="fill-occupied-data" d={roundedTopBar(x, occupiedTop, barWidth, occupiedHeight)} />
                         ))}
                       {showLabel && point.occupied > 0 && occupiedHeight >= 20 && (
-                        <text x={x + barWidth / 2} y={occupiedTop + 15} className="bar-value">
+                        <text x={x + barWidth / 2} y={occupiedTop + 15} className="fill-on-occupied text-xs font-bold [text-anchor:middle]">
                           {point.occupied}
                         </text>
                       )}
-                      <text x={x + barWidth / 2} y={innerHeight + 18} className={`day-label ${isToday ? 'is-today' : ''}`}>
+                      <text x={x + barWidth / 2} y={innerHeight + 18} className={clsx('text-xs font-semibold [text-anchor:middle]', isToday ? 'fill-accent' : 'fill-ink-soft')}>
                         {isToday ? 'Today' : formatWeekday(point.date)}
                       </text>
-                      <text x={x + barWidth / 2} y={innerHeight + 33} className="date-label">
+                      <text x={x + barWidth / 2} y={innerHeight + 33} className="fill-muted text-[11px] [text-anchor:middle]">
                         {formatDayMonth(point.date)}
                       </text>
                     </g>
@@ -144,7 +147,7 @@ export function OccupancyChart({ history, capacity }: Props) {
                   y={0}
                   width={band}
                   height={innerHeight + MARGIN.bottom - 4}
-                  className="hit-area"
+                  className="fill-transparent"
                   onPointerEnter={() => setHovered(index)}
                   onPointerLeave={() => setHovered(null)}
                 />
@@ -154,7 +157,7 @@ export function OccupancyChart({ history, capacity }: Props) {
 
           {hoveredPoint && hovered !== null && (
             <div
-              className="chart-tooltip"
+              className="pointer-events-none absolute top-0 grid min-w-[150px] -translate-x-1/2 gap-1 rounded-lg bg-panel px-3 py-2.5 text-xs text-white shadow-[0_10px_24px_rgba(10,37,48,0.25)] [&>span]:flex [&>span]:items-center [&>span]:gap-1.5 [&_b]:ml-auto [&_b]:tabular-nums"
               style={{
                 left: `${((MARGIN.left + hovered * band + band / 2) / WIDTH) * 100}%`,
               }}
@@ -164,12 +167,12 @@ export function OccupancyChart({ history, capacity }: Props) {
                 {hovered === lastIndex ? 'Today, live' : `${formatWeekday(hoveredPoint.date)} ${formatDayMonth(hoveredPoint.date)}`}
               </strong>
               <span>
-                <i className="swatch is-occupied" /> Occupied <b>{hoveredPoint.occupied}</b>
+                <i className="inline-block size-2.5 rounded-[3px] bg-occupied-data" /> Occupied <b>{hoveredPoint.occupied}</b>
               </span>
               <span>
-                <i className="swatch is-free" /> Free <b>{hoveredPoint.free}</b>
+                <i className="inline-block size-2.5 rounded-[3px] bg-bar-free shadow-[inset_0_0_0_1.5px_var(--free-data)]" /> Free <b>{hoveredPoint.free}</b>
               </span>
-              <span className="tooltip-muted">
+              <span className="text-panel-soft">
                 {Math.round((hoveredPoint.occupied / Math.max(capacity, 1)) * 100)}% in use
               </span>
             </div>
@@ -200,7 +203,7 @@ export function OccupancyChart({ history, capacity }: Props) {
         />
       )}
 
-      <p className="chart-note">
+      <p className="mt-3.5 text-[13px] leading-[1.55] text-muted">
         Each bar shows how many of the {capacity} storage locations were occupied at the end of that day. Today
         shows the live count. Values are rebuilt from every pallet's load and unload times, so they always match
         the floor map.

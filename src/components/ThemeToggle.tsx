@@ -1,6 +1,6 @@
+import clsx from 'clsx'
 import { MoonOutlined, SunOutlined } from '@ant-design/icons'
 import { useThemeMode } from '../theme/useThemeMode'
-import './ThemeToggle.css'
 
 export function ThemeToggle({ tone = 'surface' }: { tone?: 'surface' | 'panel' }) {
   const { mode, toggle } = useThemeMode()
@@ -9,7 +9,12 @@ export function ThemeToggle({ tone = 'surface' }: { tone?: 'surface' | 'panel' }
   return (
     <button
       type="button"
-      className={`theme-toggle is-${tone}`}
+      className={clsx(
+        'grid cursor-pointer place-items-center rounded-lg text-base transition-colors motion-reduce:transition-none',
+        tone === 'panel'
+          ? 'size-[34px] text-panel-soft hover:bg-white/8 hover:text-white'
+          : 'size-10 border border-line-strong text-ink-soft hover:bg-hover hover:text-ink',
+      )}
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}

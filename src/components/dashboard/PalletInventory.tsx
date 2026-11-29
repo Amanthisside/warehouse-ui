@@ -6,7 +6,6 @@ import { fetchPallets } from '../../api/warehouse'
 import type { Page, Pallet, PalletStatus } from '../../types'
 import { useNow } from '../../hooks/useNow'
 import { formatDateTime, formatNumber, formatRelative } from '../../utils/format'
-import './PalletInventory.css'
 
 const PAGE_SIZE = 10
 
@@ -61,10 +60,13 @@ export function PalletInventory({ refreshToken, onOpenPallet }: Props) {
   const stored = query.status === 'stored'
 
   return (
-    <section className="inventory-panel" aria-labelledby="inventory-title">
-      <header className="inventory-head">
-        <h2 id="inventory-title">Pallet inventory</h2>
-        <div className="inventory-controls">
+    <section
+      className="rounded-[10px] border border-line bg-surface p-[clamp(16px,2.4vw,24px)]"
+      aria-labelledby="inventory-title"
+    >
+      <header className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="inventory-title" className="text-[17px] tracking-[-0.01em]">Pallet inventory</h2>
+        <div className="flex flex-wrap items-center gap-2.5 max-[560px]:w-full">
           <Segmented<PalletStatus>
             value={query.status}
             onChange={(status) => setQuery((current) => ({ ...current, status, page: 1 }))}
@@ -81,7 +83,7 @@ export function PalletInventory({ refreshToken, onOpenPallet }: Props) {
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
             aria-label="Search pallets"
-            className="inventory-search"
+            className="w-80 max-w-full max-[560px]:w-full"
           />
         </div>
       </header>
@@ -103,7 +105,7 @@ export function PalletInventory({ refreshToken, onOpenPallet }: Props) {
         }}
         onRow={(pallet) => ({
           onClick: () => onOpenPallet(pallet.id),
-          className: 'inventory-row',
+          className: 'cursor-pointer',
         })}
         pagination={{
           current: query.page,
@@ -137,16 +139,16 @@ export function PalletInventory({ refreshToken, onOpenPallet }: Props) {
             align: 'right',
             sorter: true,
             sortOrder: sortOrderFor(query.ordering, 'quantity'),
-            render: (value: number) => <span className="tabular">{formatNumber(value)}</span>,
+            render: (value: number) => <span className="tabular-nums">{formatNumber(value)}</span>,
           },
           {
             title: 'Location',
             dataIndex: 'location',
             sorter: true,
             sortOrder: sortOrderFor(query.ordering, 'location'),
-            render: (value: string) => <span className="location-code">{value}</span>,
+            render: (value: string) => <span className="inline-block min-w-[34px] rounded-[5px] bg-chip px-[7px] py-0.5 text-center text-[13px] font-bold">{value}</span>,
           },
-          { title: 'Barcode', dataIndex: 'barcode', render: (value: string) => <span className="tabular">{value}</span> },
+          { title: 'Barcode', dataIndex: 'barcode', render: (value: string) => <span className="tabular-nums">{value}</span> },
           {
             title: stored ? 'Loaded' : 'Unloaded',
             dataIndex: stored ? 'loaded_at' : 'unloaded_at',

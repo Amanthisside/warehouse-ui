@@ -15,7 +15,6 @@ import { WarehouseFloor, type FloorView } from '../components/map/WarehouseFloor
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { usePolling } from '../hooks/usePolling'
 import type { MapCell, WarehouseMap } from '../types'
-import './MapPage.css'
 
 const POLL_INTERVAL_MS = 3000
 const CHANGE_HIGHLIGHT_MS = 1600
@@ -127,9 +126,12 @@ export function MapPage() {
         }
       />
 
-      <div className="map-layout">
-        <section className="map-canvas" aria-label="Warehouse floor">
-          <div className="map-toolbar">
+      <div className="grid grid-cols-1 items-start gap-5 min-[1101px]:grid-cols-[minmax(0,1fr)_340px]">
+        <section
+          className="min-w-0 rounded-[10px] border border-line bg-surface bg-[image:radial-gradient(ellipse_70%_55%_at_50%_55%,color-mix(in_srgb,var(--raised)_70%,transparent),transparent_70%)] p-[clamp(14px,2vw,22px)]"
+          aria-label="Warehouse floor"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <MapLegend />
             <Segmented<FloorView>
               value={view}
@@ -150,15 +152,15 @@ export function MapPage() {
               onSelect={setSelected}
             />
           ) : (
-            <div className="map-skeleton" aria-label="Loading the floor map" role="status" />
+            <div className="skeleton mt-4 h-[clamp(320px,52vw,560px)] rounded-[10px]" aria-label="Loading the floor map" role="status" />
           )}
         </section>
 
-        <aside className="map-side">
+        <aside className="grid grid-cols-1 gap-4 min-[721px]:max-[1100px]:grid-cols-2 min-[1101px]:sticky min-[1101px]:top-5">
           {data ? (
             <FloorSummary summary={data.summary} />
           ) : (
-            <div className="side-skeleton is-dark" role="status" aria-label="Loading occupancy" />
+            <div className="skeleton h-[132px] rounded-[10px]" role="status" aria-label="Loading occupancy" />
           )}
           <LocationPanel
             cell={selectedCell}

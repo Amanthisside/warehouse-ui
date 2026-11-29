@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
+import clsx from 'clsx'
 import { EyeInvisibleOutlined, EyeOutlined } from '@ant-design/icons'
-import './LoginField.css'
 
 interface Props {
   label: string
@@ -29,8 +29,16 @@ export function LoginField({
   const hasValue = value.length > 0
 
   return (
-    <div className="field-wrap">
-      <label className={`field ${error ? 'has-error' : ''} ${disabled ? 'is-disabled' : ''}`}>
+    <div className="grid gap-1.5">
+      <label
+        className={clsx(
+          'flex h-11 cursor-text items-center justify-between gap-4 rounded-lg border bg-field px-4 text-base leading-none transition-[border-color,box-shadow] motion-reduce:transition-none',
+          error
+            ? 'border-occupied focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--occupied)_22%,transparent)]'
+            : 'border-line-strong hover:border-muted focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--focus-ring)]',
+          disabled && 'cursor-not-allowed opacity-60',
+        )}
+      >
         <input
           type={isPassword && revealed ? 'text' : type}
           value={value}
@@ -44,12 +52,13 @@ export function LoginField({
           autoFocus={autoFocus}
           disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
+          className="min-w-0 flex-1 border-0 bg-transparent text-ink outline-0 [font:inherit]"
         />
-        {!hasValue && <span className="field-label">{label}</span>}
+        {!hasValue && <span className="shrink-0 text-ink">{label}</span>}
         {hasValue && isPassword && (
           <button
             type="button"
-            className="field-toggle"
+            className="-mr-1.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-md text-base text-muted hover:bg-hover hover:text-ink"
             onClick={() => setRevealed((current) => !current)}
             aria-label={revealed ? 'Hide password' : 'Show password'}
             disabled={disabled}
@@ -59,7 +68,7 @@ export function LoginField({
         )}
       </label>
       {error && (
-        <p id={errorId} className="field-error" role="alert">
+        <p id={errorId} className="text-[13px] leading-[1.4] text-occupied-ink" role="alert">
           {error}
         </p>
       )}

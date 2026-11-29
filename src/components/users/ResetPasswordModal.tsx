@@ -58,7 +58,7 @@ export function ResetPasswordModal({ user, onClose, onDone }: Props) {
       }}
       destroyOnHidden
     >
-      <p className="modal-intro">
+      <p className="mb-[18px] leading-normal text-muted">
         Any device where this person is signed in will be signed out. They will need the new password to continue.
       </p>
       {problem && <Alert type="error" showIcon title={problem} style={{ marginBottom: 16 }} />}

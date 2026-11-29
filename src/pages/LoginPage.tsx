@@ -8,7 +8,6 @@ import { LoginField } from '../components/LoginField'
 import { LoginShowcase } from '../components/LoginShowcase'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import './LoginPage.css'
 
 interface LocationState {
   from?: string
@@ -80,44 +79,49 @@ export function LoginPage() {
   }
 
   return (
-    <div className="login">
+    <div className="grid h-screen h-dvh grid-cols-1 gap-6 overflow-hidden bg-surface min-[1024px]:grid-cols-[0.94fr_1.06fr] min-[1024px]:p-3">
       {isWide && (
-        <aside className="login-aside">
+        <aside className="flex min-h-0 justify-center overflow-hidden rounded-md bg-panel px-[clamp(28px,3vw,40px)] py-[clamp(20px,5vh,64px)] shadow-[inset_0_0_0_1px_var(--panel-line)]">
           <LoginShowcase />
         </aside>
       )}
 
-      <main className="login-main">
-        <div className="login-theme">
+      <main className="relative flex min-h-0 items-center justify-center overflow-y-auto px-[clamp(24px,5vw,80px)] py-[clamp(16px,4vh,48px)]">
+        <div className="absolute top-4 right-4">
           <ThemeToggle />
         </div>
         <motion.div
-          className="login-panel"
+          className="m-auto w-full max-w-[500px] text-center"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: 'easeOut' }}
         >
-          <h1>Sign in</h1>
-          <p className="login-subtitle">Use the account issued to you by your administrator.</p>
+          <h1 className="font-display text-[clamp(44px,5vw,60px)] leading-none font-bold">Sign in</h1>
+          <p className="mt-3 mb-[clamp(20px,4vh,32px)] leading-normal text-muted">
+            Use the account issued to you by your administrator.
+          </p>
 
           <AnimatePresence initial={false}>
             {errorMessage && (
               <motion.div
                 key="error"
-                className="login-alert-wrap"
+                className="overflow-hidden"
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
               >
-                <p className="login-alert" role="alert">
+                <p
+                  className="mb-5 rounded-lg border border-[color-mix(in_srgb,var(--occupied)_40%,transparent)] bg-occupied-tint px-3.5 py-3 text-left text-sm leading-[1.45] text-occupied-ink"
+                  role="alert"
+                >
                   {errorMessage}
                 </p>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <form className="login-form" onSubmit={handleSubmit} noValidate aria-label="Sign in form">
+          <form className="grid gap-[clamp(14px,2.4vh,20px)] text-left" onSubmit={handleSubmit} noValidate aria-label="Sign in form">
             <LoginField
               label="Username"
               value={username}
@@ -137,7 +141,11 @@ export function LoginPage() {
               disabled={submitting}
             />
 
-            <button type="submit" className="login-submit" disabled={submitting}>
+            <button
+              type="submit"
+              className="mt-4 flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] border border-accent bg-accent text-lg font-medium text-on-accent transition-colors hover:enabled:bg-accent-deep disabled:cursor-progress disabled:opacity-75 motion-reduce:transition-none"
+              disabled={submitting}
+            >
               {submitting ? (
                 <>
                   <LoadingOutlined spin /> Signing in
@@ -148,7 +156,9 @@ export function LoginPage() {
             </button>
           </form>
 
-          <p className="login-help">Forgot your password? Ask your administrator to reset it for you.</p>
+          <p className="mt-[clamp(16px,3vh,24px)] text-[13px] leading-normal text-muted">
+            Forgot your password? Ask your administrator to reset it for you.
+          </p>
         </motion.div>
       </main>
     </div>

@@ -52,9 +52,9 @@ export function ShuttleIllustration({ status }: { status: ShuttleStatus }) {
   ]
 
   return (
-    <svg className="shuttle-art" viewBox="-130 -40 300 200" aria-hidden="true" focusable="false">
+    <svg className="mx-auto mt-3 mb-2 h-auto w-[min(100%,460px)] overflow-visible" viewBox="-130 -40 300 200" aria-hidden="true" focusable="false">
       {rails.map(([from, to], index) => (
-        <line key={index} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} className="rail" />
+        <line key={index} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} className="stroke-panel-3 stroke-[3] [stroke-linecap:round]" />
       ))}
       <g ref={vehicleRef}>
         <polygon points={body.left} fill="#0b5568" />

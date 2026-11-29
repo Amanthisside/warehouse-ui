@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import clsx from 'clsx'
 import gsap from 'gsap'
 
 interface Props {
@@ -40,5 +41,5 @@ export function AnimatedNumber({ value, decimals = 0, className }: Props) {
     }
   }, [value, decimals])
 
-  return <span ref={elementRef} className={`tabular ${className ?? ''}`} aria-label={format(value, decimals)} />
+  return <span ref={elementRef} className={clsx('tabular-nums', className)} aria-label={format(value, decimals)} />
 }
