@@ -1,0 +1,129 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  color: #fff;
+  overflow: hidden;
+}
+
+.loader-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.2%;
+  background: var(--panel);
+}
+
+.loader-half-top {
+  top: 0;
+}
+
+.loader-half-bottom {
+  bottom: 0;
+}
+
+.loader-content {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: clamp(20px, 3.5vw, 40px);
+}
+
+.loader-art {
+  align-self: center;
+  justify-self: center;
+  width: max(220px, min(clamp(300px, 54vw, 780px), calc((100vh - 80px - 30vh) / 0.5)));
+  transform: translateY(-4%);
+}
+
+.infinity-scene {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  -webkit-box-reflect: below -8% linear-gradient(to bottom, transparent 52%, rgba(255, 255, 255, 0.2));
+}
+
+.infinity-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 14px rgba(79, 179, 200, 0.35));
+}
+
+.loader-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.loader-status {
+  margin: 0 0 clamp(8px, 1.4vw, 18px);
+  max-width: 340px;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--panel-soft);
+}
+
+.loader-percent {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  font-size: clamp(72px, min(17vw, 30vh), 220px);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.digit {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  overflow: hidden;
+}
+
+.digit-strip {
+  display: block;
+  will-change: transform;
+}
+
+.digit-strip > span {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+
+.loader-percent-sign {
+  margin: 0.1em 0 0 0.04em;
+  font-size: 0.26em;
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--panel-soft);
+}
+
+.loader-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--free);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (max-width: 560px) {
+  .loader-footer {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .loader-status {
+    align-self: flex-start;
+    margin-bottom: 0;
+  }
+}
