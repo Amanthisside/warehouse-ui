@@ -23,14 +23,17 @@ const LIGHT = {
   segmentedTrack: '#ECE6D9',
   segmentedItem: '#FFFFFF',
   focusRing: 'rgba(11, 85, 104, 0.14)',
+  buttonBg: '#FFFFFF',
+  buttonBorder: '#D3CBB9',
+  buttonHoverBg: '#F1ECE1',
 }
 
 const DARK = {
-  primary: '#3AA0B8',
-  onPrimary: '#04212B',
+  primary: '#4CC8E2',
+  onPrimary: '#03212B',
   success: '#1DA478',
-  error: '#E8683F',
-  warning: '#E8A02E',
+  error: '#FF7A4F',
+  warning: '#F0AA30',
   text: '#E9F1F3',
   textSecondary: '#8EA5AD',
   border: '#2A4C5A',
@@ -42,8 +45,11 @@ const DARK = {
   tableHover: '#14323F',
   optionSelected: '#123A46',
   segmentedTrack: '#0A1F28',
-  segmentedItem: '#17394A',
-  focusRing: 'rgba(58, 160, 184, 0.3)',
+  segmentedItem: '#1B4456',
+  focusRing: 'rgba(76, 200, 226, 0.34)',
+  buttonBg: '#16384A',
+  buttonBorder: '#46778C',
+  buttonHoverBg: '#1D4A5F',
 }
 
 export function buildAntdTheme(mode: ThemeMode): ThemeConfig {
@@ -72,7 +78,19 @@ export function buildAntdTheme(mode: ThemeMode): ThemeConfig {
       motionDurationMid: '0.18s',
     },
     components: {
-      Button: { fontWeight: 600, primaryShadow: 'none', defaultShadow: 'none', dangerShadow: 'none' },
+      Button: {
+        fontWeight: 600,
+        primaryShadow: 'none',
+        defaultShadow: 'none',
+        dangerShadow: 'none',
+        primaryColor: colors.onPrimary,
+        defaultBg: colors.buttonBg,
+        defaultColor: colors.text,
+        defaultBorderColor: colors.buttonBorder,
+        defaultHoverBg: colors.buttonHoverBg,
+        defaultHoverColor: colors.text,
+        defaultHoverBorderColor: colors.primary,
+      },
       Input: { activeShadow: `0 0 0 3px ${colors.focusRing}` },
       InputNumber: { activeShadow: `0 0 0 3px ${colors.focusRing}` },
       Select: { optionSelectedBg: colors.optionSelected },
