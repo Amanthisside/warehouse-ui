@@ -11,13 +11,6 @@
   color: #fff;
 }
 
-.showcase-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 18px;
-}
-
 .showcase-grid {
   position: relative;
   flex: 1 1 auto;
@@ -199,11 +192,13 @@
 }
 
 .showcase-tagline {
-  max-width: 280px;
+  max-width: 320px;
   margin: 0;
   text-align: center;
-  font-size: 20px;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .showcase-dots {

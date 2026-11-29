@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { LoadingOutlined } from '@ant-design/icons'
 import { ApiError } from '../api/client'
 import { useAuth } from '../auth/useAuth'
-import { BrandMark } from '../components/BrandMark'
 import { LoginField } from '../components/LoginField'
 import { LoginShowcase } from '../components/LoginShowcase'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -94,13 +93,6 @@ export function LoginPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: 'easeOut' }}
         >
-          {!isWide && (
-            <div className="login-mobile-brand">
-              <BrandMark size={28} />
-              <span>Warehouse Management</span>
-            </div>
-          )}
-
           <h1>Sign in</h1>
           <p className="login-subtitle">Use the account issued to you by your administrator.</p>
 

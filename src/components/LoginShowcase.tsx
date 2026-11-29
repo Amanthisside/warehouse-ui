@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRightOutlined } from '@ant-design/icons'
-import { BrandMark } from './BrandMark'
+import { LOGIN_IMAGES } from '../media'
 import './LoginShowcase.css'
 
 interface Slide {
@@ -12,22 +12,22 @@ interface Slide {
 
 const SLIDES: Slide[] = [
   {
-    image: '/media/login-1.jpg',
+    image: LOGIN_IMAGES.floor,
     lead: 'Floor map',
     text: 'See all 24 storage locations and the A1 transfer point at a glance, refreshed every few seconds.',
   },
   {
-    image: '/media/login-2.jpg',
+    image: LOGIN_IMAGES.pallet,
     lead: 'Pallet details',
     text: 'Pallet number, barcode, product and quantity, one click away from any occupied location.',
   },
   {
-    image: '/media/login-4.jpg',
+    image: LOGIN_IMAGES.transfer,
     lead: 'Transfer point',
     text: 'Pallets enter and leave through A1. Unloading returns the pallet there and frees the location.',
   },
   {
-    image: '/media/login-3.jpg',
+    image: LOGIN_IMAGES.shuttle,
     lead: 'Shuttle status',
     text: 'Check the shuttle identifier, its status and battery level whenever you need to.',
   },
@@ -84,11 +84,6 @@ export function LoginShowcase() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="showcase-brand">
-        <BrandMark size={24} tone="light" />
-        Warehouse Management
-      </div>
-
       <div className="showcase-grid" aria-hidden="true">
         <div className="showcase-fade showcase-fade-top" />
         <div className="showcase-fade showcase-fade-bottom" />
