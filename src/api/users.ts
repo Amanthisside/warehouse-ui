@@ -1,5 +1,6 @@
 import type { ManagedUser, Role } from '../types'
 import { request } from './client'
+import { ENDPOINTS } from './endpoints'
 
 export interface CreateUserInput {
   username: string
@@ -8,21 +9,21 @@ export interface CreateUserInput {
 }
 
 export function fetchUsers(signal?: AbortSignal) {
-  return request<ManagedUser[]>('/api/users/', { signal })
+  return request<ManagedUser[]>(ENDPOINTS.users.list, { signal })
 }
 
 export function createUser(input: CreateUserInput) {
-  return request<ManagedUser>('/api/users/', { method: 'POST', body: input })
+  return request<ManagedUser>(ENDPOINTS.users.list, { method: 'POST', body: input })
 }
 
 export function updateUser(id: number, changes: Partial<Pick<ManagedUser, 'role' | 'is_active'>>) {
-  return request<ManagedUser>(`/api/users/${id}/`, { method: 'PATCH', body: changes })
+  return request<ManagedUser>(ENDPOINTS.users.detail(id), { method: 'PATCH', body: changes })
 }
 
 export function removeUserAccess(id: number) {
-  return request<void>(`/api/users/${id}/`, { method: 'DELETE' })
+  return request<void>(ENDPOINTS.users.detail(id), { method: 'DELETE' })
 }
 
 export function resetUserPassword(id: number, password: string) {
-  return request<void>(`/api/users/${id}/reset-password/`, { method: 'POST', body: { password } })
+  return request<void>(ENDPOINTS.users.resetPassword(id), { method: 'POST', body: { password } })
 }

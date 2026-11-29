@@ -1,4 +1,3 @@
-import { API_BASE_URL } from '../config'
 import { tokenStore } from '../auth/tokenStore'
 
 export class ApiError extends Error {
@@ -63,7 +62,7 @@ function parseErrorBody(data: unknown, status: number): ApiError {
   return new ApiError(status, message, fieldErrors)
 }
 
-export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export async function request<T>(url: string, options: RequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' }
   const token = tokenStore.get()
   if (token) headers.Authorization = `Token ${token}`
@@ -71,7 +70,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
 
   let response: Response
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(url, {
       method: options.method ?? 'GET',
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,

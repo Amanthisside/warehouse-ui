@@ -10,6 +10,7 @@ import type {
   OccupancySummary,
 } from '../types'
 import { request } from './client'
+import { ENDPOINTS } from './endpoints'
 
 export interface LoadPalletInput {
   pallet_number: string
@@ -34,17 +35,15 @@ export interface PalletQuery {
 }
 
 export function fetchMap(signal?: AbortSignal) {
-  return request<WarehouseMap>('/api/warehouse/map/', { signal })
+  return request<WarehouseMap>(ENDPOINTS.warehouse.map, { signal })
 }
 
 export function loadPallet(input: LoadPalletInput) {
-  return request<StockChangeResult>('/api/warehouse/pallets/load/', { method: 'POST', body: input })
+  return request<StockChangeResult>(ENDPOINTS.warehouse.loadPallet, { method: 'POST', body: input })
 }
 
 export function unloadLocation(label: string) {
-  return request<StockChangeResult>(`/api/warehouse/locations/${encodeURIComponent(label)}/unload/`, {
-    method: 'POST',
-  })
+  return request<StockChangeResult>(ENDPOINTS.warehouse.unloadLocation(label), { method: 'POST' })
 }
 
 export function fetchPallets(query: PalletQuery, signal?: AbortSignal) {
@@ -54,21 +53,21 @@ export function fetchPallets(query: PalletQuery, signal?: AbortSignal) {
   if (query.ordering) params.set('ordering', query.ordering)
   if (query.page) params.set('page', String(query.page))
   if (query.pageSize) params.set('page_size', String(query.pageSize))
-  return request<Page<Pallet>>(`/api/warehouse/pallets/?${params.toString()}`, { signal })
+  return request<Page<Pallet>>(`${ENDPOINTS.warehouse.pallets}?${params.toString()}`, { signal })
 }
 
 export function fetchPallet(id: number, signal?: AbortSignal) {
-  return request<PalletDetail>(`/api/warehouse/pallets/${id}/`, { signal })
+  return request<PalletDetail>(ENDPOINTS.warehouse.pallet(id), { signal })
 }
 
 export function fetchActivity(page: number, signal?: AbortSignal) {
-  return request<Page<ActivityEvent>>(`/api/warehouse/activity/?page=${page}`, { signal })
+  return request<Page<ActivityEvent>>(`${ENDPOINTS.warehouse.activity}?page=${page}`, { signal })
 }
 
 export function fetchDashboard(signal?: AbortSignal) {
-  return request<DashboardData>('/api/dashboard/', { signal })
+  return request<DashboardData>(ENDPOINTS.dashboard, { signal })
 }
 
 export function fetchShuttle(signal?: AbortSignal) {
-  return request<Shuttle>('/api/shuttle/', { signal })
+  return request<Shuttle>(ENDPOINTS.shuttle, { signal })
 }

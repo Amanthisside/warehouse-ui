@@ -1,5 +1,6 @@
 import type { User } from '../types'
 import { request } from './client'
+import { ENDPOINTS } from './endpoints'
 
 interface LoginResponse {
   token: string
@@ -7,7 +8,7 @@ interface LoginResponse {
 }
 
 export function login(username: string, password: string) {
-  return request<LoginResponse>('/api/auth/login/', {
+  return request<LoginResponse>(ENDPOINTS.auth.login, {
     method: 'POST',
     body: { username, password },
     skipUnauthorizedHandler: true,
@@ -15,9 +16,9 @@ export function login(username: string, password: string) {
 }
 
 export function fetchCurrentUser(signal?: AbortSignal) {
-  return request<User>('/api/auth/me/', { signal })
+  return request<User>(ENDPOINTS.auth.me, { signal })
 }
 
 export function logout() {
-  return request<void>('/api/auth/logout/', { method: 'POST', skipUnauthorizedHandler: true })
+  return request<void>(ENDPOINTS.auth.logout, { method: 'POST', skipUnauthorizedHandler: true })
 }
