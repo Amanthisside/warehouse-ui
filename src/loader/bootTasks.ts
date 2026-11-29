@@ -1,5 +1,6 @@
 import { tokenStore } from '../auth/tokenStore'
 import { LOGIN_IMAGES } from '../media'
+import { loadLoginPage, loadMapPage } from '../pages/lazyPages'
 
 function preloadImage(src: string) {
   return new Promise<void>((resolve) => {
@@ -13,7 +14,10 @@ function preloadImage(src: string) {
 export function createBootTasks(): Promise<unknown>[] {
   const tasks: Promise<unknown>[] = [document.fonts ? document.fonts.ready : Promise.resolve()]
 
-  if (!tokenStore.get()) {
+  if (tokenStore.get()) {
+    tasks.push(loadMapPage())
+  } else {
+    tasks.push(loadLoginPage())
     Object.values(LOGIN_IMAGES).forEach((source) => tasks.push(preloadImage(source)))
   }
 
