@@ -1,0 +1,64 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 clamp(16px, 3vw, 28px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+
+.shell-brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.shell-identity {
+  display: grid;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.shell-identity strong {
+  font-size: 13px;
+}
+
+.shell-identity span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.shell-main {
+  flex: 1;
+  padding: clamp(16px, 3vw, 28px);
+}
+
+@media (max-width: 560px) {
+  .shell-brand span,
+  .shell-signout-label {
+    display: none;
+  }
+}

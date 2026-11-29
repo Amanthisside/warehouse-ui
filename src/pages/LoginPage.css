@@ -1,0 +1,133 @@
+.login {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 24px;
+  padding: 12px;
+  background: var(--surface);
+}
+
+.login-aside {
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  padding: clamp(20px, 5vh, 64px) clamp(28px, 3vw, 40px);
+  border-radius: 6px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.login-main {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vh, 48px) clamp(24px, 5vw, 80px);
+  overflow-y: auto;
+}
+
+.login-panel {
+  width: 100%;
+  margin: auto 0;
+  max-width: 500px;
+  text-align: center;
+}
+
+.login-panel h1 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.login-subtitle {
+  margin: 12px 0 clamp(20px, 4vh, 32px);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.login-alert-wrap {
+  overflow: hidden;
+}
+
+.login-alert {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid rgba(181, 71, 46, 0.35);
+  border-radius: 8px;
+  background: #f8e6df;
+  color: #8a3320;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.login-form {
+  display: grid;
+  gap: clamp(14px, 2.4vh, 20px);
+  text-align: left;
+}
+
+.login-submit {
+  height: 48px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.login-submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.login-help {
+  margin: clamp(16px, 3vh, 24px) 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.login-mobile-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: clamp(20px, 4vh, 32px);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 1023px) {
+  .login {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .login-main {
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-submit {
+    transition: none;
+  }
+}
